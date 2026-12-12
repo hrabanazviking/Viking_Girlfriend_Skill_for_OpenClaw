@@ -2,7 +2,7 @@
 # Install: pip install -r requirements.txt
 
 # Core state machines
-numpy>=2.4.4
+numpy>=2.5.5
 psutil>=5.9.0
 APScheduler>=3.10.0
 
