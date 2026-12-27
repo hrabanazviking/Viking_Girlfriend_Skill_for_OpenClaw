@@ -1,0 +1,133 @@
+# Sága's research and improvement ideas
+
+**Sága | RuneForgeAI Research Skald**
+
+Cumulative daily repository-specific proposals. These are suggestions from review, not implemented changes or executed tests. A date with no new qualifying proposal is not a statement about repository quality. Source revisions are identified where the original review recorded them.
+
+## 2026-12-16
+
+Head `53809a466f9c50b5852a696dd1df5436335bd5b5`; read: ConfigLoader and StateBus implementations.
+
+1. ConfigLoader.load(): key cache by resolved canonical path, not lowercased spelling; preserve distinct Linux filenames; test files A.json and a.json.
+2. ConfigLoader.load(): track source metadata and explicit refresh semantics; avoid stale content after edit; update file then compare cache/refresh behavior.
+3. ConfigLoader.load(): preserve format metadata on cache hit; first and cached call should agree on actual parser used.
+4. ConfigLoader _load_json_recovering(): expose strict vs tolerant results separately; prevent repaired data from being mistaken for pristine input; compare malformed and valid sample.
+5. ConfigLoader _load_jsonl(): give accepted/rejected row counts and source line diagnostics; detect partial imports; test an invalid middle line.
+6. ConfigLoader _load_pdf(): align SUPPORTED_EXTENSIONS, docs and optional dependency behavior; test absent PDF library and ordinary JSON fallback.
+7. StateBus.stop_event(): expire canceled session entries under a fake clock; bound idle-state retention; assert active and expired behavior.
+8. StateBus.stats(): keep high-water and bounded queue failure counters by event type; quantify contention; deterministic fill/drain fixture.
+9. OutboundEvent.dead_lettered: keep structured retry reason plus correlation ID across transitions; ease tracing; assert ID and failure reason retained in mock retry.
+10. InboundEvent.envelope_version: validate unknown envelope versions at the dispatch boundary; clear compatibility errors; round-trip supported version and reject future fixture.
+
+## 2026-12-17
+
+1. In README configuration, label the LiteLLM example as a reference configuration until a checked-in synthetic sample exists; verify the setup section links only to available files.
+2. In README setup, specify local-model startup separately from optional remote provider setup; verify examples can be reviewed offline and contain no credentials.
+
+## 2026-12-18
+
+1. `Project.from_dict`: version persisted schema; test documented historical fixtures.
+2. `Project.summary`: truncate on word boundary and mark omitted content; test exact lengths.
+3. `add_note`: publish stable note IDs for editing; test duplicate text entries.
+4. `update_status`: expose transition result separately from no change; test matching statuses.
+5. `list_projects`: add stable secondary ordering; compare projects with equal timestamps.
+6. `ProjectState.to_dict`: retain source snapshot revision; validate serialized consumer fixtures.
+7. `publish`: report accepted versus deferred publication; stub both outcomes.
+8. `_build_prompt_hint`: preserve high-priority entries under a configurable budget; test tiny limits.
+9. `_load`: categorize absent, empty and unreadable persisted state distinctly; test all three.
+10. `TruthCalibrator.evaluate`: expose rubric version and independently scored criteria; check known synthetic cases.
+
+## 2026-12-19
+
+Default branch `development` at [`53809a466f9c`](https://github.com/hrabanazviking/Viking_Girlfriend_Skill_for_OpenClaw/tree/53809a466f9c50b5852a696dd1df5436335bd5b5); active.
+
+1. `scripts/write_folklore_1.py`: add CLI dry-run listing intended file counts without modifying outputs; assert filesystem unchanged.
+2. `scripts/write_folklore_2.py`: make generated artifact ordering fixed across runs; compare builds with shuffled input.
+3. `scripts/write_folklore_5.py`: validate generated records before publication; check malformed synthetic record fails distinctly.
+4. `scripts/write_network_1.py`: inject an explicit output root; confirm no output escapes the temporary test workspace.
+5. `scripts/write_network_1.py`: add manifest of expected output basenames and counts; test missing output detection.
+
+## 2026-12-20
+
+Default branch `development` at [`53809a466f9c`](https://github.com/hrabanazviking/Viking_Girlfriend_Skill_for_OpenClaw/tree/53809a466f9c50b5852a696dd1df5436335bd5b5); active.
+
+1. `scripts/write_network_1.py`: separate the declarative output records from filesystem emission so reviewers can verify a harmless synthetic generation plan without touching outputs; compare the fixture's planned destinations to those emitted under a disposable root.
+
+## 2026-12-21
+
+Default branch `development` at [`53809a466f9c`](https://github.com/hrabanazviking/Viking_Girlfriend_Skill_for_OpenClaw/tree/53809a466f9c50b5852a696dd1df5436335bd5b5); active.
+
+1. scripts/write_network_1.py: move generation under a named callable and main guard rather than publishing files on import; assert importing in a disposable workspace leaves the tree untouched.
+
+## 2026-12-22
+
+Default branch `development` at [`53809a466f9c`](https://github.com/hrabanazviking/Viking_Girlfriend_Skill_for_OpenClaw/tree/53809a466f9c50b5852a696dd1df5436335bd5b5); active.
+
+1. scripts/write_folklore_2.py: verify the predecessor section's final entry before appending a numbered section, so an out-of-order invocation cannot manufacture a seemingly complete collection; check missing predecessor and exact predecessor fixtures.
+2. scripts/write_folklore_2.py: replace raw append with idempotent section replacement keyed by the numbered range, improving safe reruns; compare artifact hashes before and after a second generation.
+3. scripts/write_network_1.py: distinguish authored entries from templated placeholders in an emitted completeness count, so corpus size does not imply equal factual coverage; verify a small synthetic list with deliberately generated placeholders.
+4. scripts/write_folklore_2.py: add a syntax-only compilation test for the generator file to catch stray non-code tokens or indentation without running any file writes; verify the test rejects a synthetic malformed script.
+
+## 2026-12-23
+
+Default branch `development` at [`53809a466f9c`](https://github.com/hrabanazviking/Viking_Girlfriend_Skill_for_OpenClaw/tree/53809a466f9c50b5852a696dd1df5436335bd5b5); active.
+
+1. scripts/write_folklore_3.py and write_folklore_4.py: expose authored versus generated placeholder entry counts in a generation summary, so maintainers can measure real editorial coverage without mistaking repeated template entries for independent research; check counts using a harmless abbreviated fixture.
+2. scripts/write_folklore_3.py and write_folklore_4.py: consolidate duplicated range-offset arithmetic into one pure range builder that verifies each section's expected inclusive ending before publication; run table tests with empty, partial and exact-size synthetic inputs.
+3. scripts/write_folklore_3.py and write_folklore_4.py: provide a dry validation phase for entry-range overflow before appending, rather than generating a heading whose upper limit contradicts its content; test an oversized synthetic entries list without writing.
+
+## 2026-12-24
+
+Default branch `development` at [`53809a466f9c`](https://github.com/hrabanazviking/Viking_Girlfriend_Skill_for_OpenClaw/tree/53809a466f9c50b5852a696dd1df5436335bd5b5); active.
+
+1. BondGraphService.add_hurt: resolve the referenced synthetic edge and validate record uniqueness before mutating either dictionary or edge, avoiding an orphan record if the lookup fails; submit a fabricated missing reference and assert both structures unchanged.
+2. BondGraphService.add_edge: define an ownership boundary so adding an object does not unexpectedly update the caller's chronology object; use a copied fictional record and test independent input/output snapshots.
+3. BondGraphService.add_vow: distinguish an accidental duplicate identifier from an explicit record update rather than replacing silently; test two unrelated fictional records sharing one key.
+4. BondGraphService.apply_event: validate all numeric deltas are finite before mutating any fields, so invalid numbers cannot silently become ordinary clamped values or leave partial updates; use fabricated NaN and infinity inputs against two otherwise equivalent fixtures.
+5. BondGraphService.excerpt: establish deterministic ordering of related record identifiers and summaries independent of insertion order, so snapshot diffs reflect actual changes; populate two identical in-memory fixture sets in opposite orders.
+6. TruthCalibrator.evaluate: distinguish a heuristic detecting no obvious violation from independently verified factual correctness in the rationale and report, preventing a high score being treated as fact certification; use three synthetic QA cases containing a correct answer, unrelated fluent answer and explicit unknown.
+7. TruthCalibrator.evaluate: handle localized uncertainty markers as explicit evaluation configuration rather than claiming general uncertainty recognition with an English-only marker list; compare synthetic English and multilingual uncertainty statements under an identical rubric.
+
+## 2026-12-25
+
+Default branch `development` at [`53809a466f9c`](https://github.com/hrabanazviking/Viking_Girlfriend_Skill_for_OpenClaw/tree/53809a466f9c50b5852a696dd1df5436335bd5b5); active.
+
+1. PersonaCompiler.compile: classify unapproved canonical fact records as provisional before constructing fact anchors, preserving the distinction between pending review and verified support; use invented record fixtures differing only in review state.
+2. PersonaCompiler.compile: reconcile duplicate canonical records by stable record ID before accumulating trait weights, preventing repeated identical evidence receiving amplified significance; compare a fixture with one record versus two copies.
+3. PersonaCompiler.compile: tie-break equal trait weights by a stable trait identifier rather than caller input order, avoiding unexpected presentation changes between logically equivalent snapshots; reverse a synthetic equal-weight list.
+4. PersonaCompiler.compile: preserve the origin IDs referenced by selected identity and truth anchors in source_items even when the generic source list is capped, maintaining traceability; exercise a harmless selected record beyond the twentieth input.
+5. PersonaCompiler.compile: expose truncation counts and budget-used semantics separately from the supplied token budget hint, avoiding a claim that the fixed item caps prove an actual token limit; use synthetic short and long labels.
+6. generate_json_schemas.py main: parameterize the schema output directory so validation can generate ephemeral artifacts in a disposable directory without altering the checked-in collection; fixture compares expected filenames.
+7. generate_json_schemas.py main: stage the model schema set and validate every generated JSON object before publication, reducing mixed-generation output on ordinary serialization failure; simulate a failure on the second model.
+8. generate_json_schemas.py main: add a check-only comparison mode that returns an informative nonzero status on generated-versus-stored drift; use two synthetic schema fixtures differing by one field.
+9. generate_json_schemas.py MODELS: derive a manifest listing model names and filenames, then test correspondence with the emitted set so a newly registered model is not silently omitted; verify against harmless empty/small fixtures.
+
+## 2026-12-26
+
+Default branch `development` at [`53809a466f9c`](https://github.com/hrabanazviking/Viking_Girlfriend_Skill_for_OpenClaw/tree/53809a466f9c50b5852a696dd1df5436335bd5b5); active.
+
+1. _get_seasonal_state: compute nearest solstice using previous and following calendar years as candidates so dates just after New Year do not look months from a recent solstice; test December 31 and January 1.
+2. _get_seasonal_state: reject unknown hemisphere values instead of silently adopting the northern profile; test accepted enum values and an invalid spelling.
+3. SchedulerService.time_of_day: use the configured timezone with one injectable observation instant rather than always host-local hour, keeping declared scheduling context consistent; test two timezones at the same UTC instant.
+4. SchedulerService.get_state: distinguish registered jobs from confirmed scheduled jobs when an optional scheduling backend is unavailable; inject a missing backend with two configured jobs and verify counts and degraded status.
+5. SchedulerService.register_job: validate a finite positive interval before retaining a job declaration, so malformed jobs never appear registered; test zero, infinity and a valid fractional interval.
+6. SchedulerService.register_cron_job: check integer hour/minute ranges before updating the job map, preventing impossible daily times from being retained; cover boundaries and Boolean values.
+7. SchedulerService.register_job/register_cron_job: ensure a backend scheduling rejection preserves the previous registration instead of publishing a failed replacement; test a fake scheduler that refuses a replacement.
+8. SchedulerService.remove_job: distinguish confirmed backend removal from backend failure before discarding the local registration, retaining a retryable status; exercise a synthetic remove error followed by success.
+9. get_heartbeat_age_s: explicitly distinguish a future-dated heartbeat from a current one, so clock skew cannot become negative healthy age; compare present, future and invalid timestamp fixtures.
+10. SchedulerService.start: clear degraded state only after a confirmed scheduler start and retain it for failed retries; use a stub succeeding after an initial failure.
+
+## 2026-12-27
+
+Default branch `development` at [`53809a466f9c`](https://github.com/hrabanazviking/Viking_Girlfriend_Skill_for_OpenClaw/tree/53809a466f9c50b5852a696dd1df5436335bd5b5); active.
+
+1. StateBus.__init__: reject zero or negative primary queue size before creating asyncio queues, because such values mean unbounded queues rather than the documented bounded bus; check invalid and positive capacities.
+2. StateBus.publish_inbound/publish_state: deliver an independently owned event payload to each consumer or freeze the envelope, so formatting by one subscriber cannot change another subscriber's pending record; use two local observers with a nested fabricated payload.
+3. StateBus.publish_inbound/publish_state: disallow reserved wildcard as a concrete event route or deduplicate the matching wildcard queue, preventing one subscriber from receiving the same synthetic event twice; compare normal and wildcard-labeled fixtures.
+4. StateBus.subscribe_inbound/subscribe_state: remove empty topic keys on subscriber exit without recreating them through defaultdict indexing, so many one-shot topics leave no obsolete registry rows; check repeated subscribe/close on fabricated topics.
+5. StateBus.close: wake blocked subscription iterators using a close sentinel or equivalent explicit lifecycle signal, rather than only clearing the registry; verify an idle local subscriber finishes within a bounded fake event-loop test.
+6. StateBus.publish_outbound: return a typed enqueue outcome distinguishing delivery accepted from full queue, letting a caller reconcile its own message state instead of inferring acceptance from a None return; fill a tiny synthetic queue.
+7. StateBus.publish_dead_letter/dead_letter_snapshot: define a bounded retained-history policy separate from the pending queue, with explicit eviction counts and a consumer acknowledgement path; use a tiny capacity and synthetic acknowledged events.
+8. StateBus.clear_stop/stop_event: preserve an explicit session generation so old waiters cannot be silently disconnected from later stop requests after clearing the entry; test two holders across a synthetic session reset.
+9. StateBus.publish_inbound: count rejected nowait publications separately from subscriber fanout losses, reconciling attempted producer work with the existing backpressure counters; fill a fake primary queue and compare subscriber metrics.
+10. StateBus.stats: include configured queue capacity and available slots alongside size, so an operator can interpret the same depth on differently configured buses; compare two toy buses with equal item counts and different capacities.
