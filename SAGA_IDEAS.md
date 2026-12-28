@@ -131,3 +131,18 @@ Default branch `development` at [`53809a466f9c`](https://github.com/hrabanazviki
 8. StateBus.clear_stop/stop_event: preserve an explicit session generation so old waiters cannot be silently disconnected from later stop requests after clearing the entry; test two holders across a synthetic session reset.
 9. StateBus.publish_inbound: count rejected nowait publications separately from subscriber fanout losses, reconciling attempted producer work with the existing backpressure counters; fill a fake primary queue and compare subscriber metrics.
 10. StateBus.stats: include configured queue capacity and available slots alongside size, so an operator can interpret the same depth on differently configured buses; compare two toy buses with equal item counts and different capacities.
+
+## 2026-12-28
+
+Default branch `development` at [`b73f0cd92498`](https://github.com/hrabanazviking/Viking_Girlfriend_Skill_for_OpenClaw/tree/b73f0cd92498f5cd6bc85a0b76eba820308a0d58); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: viking_girlfriend_skill/scripts/huginn.py, source-backed retrieval and telemetry only, prior proposals.
+
+1. viking_girlfriend_skill/scripts/huginn.py _detect_domain: deduplicate repeated vocabulary entries and define overlap accounting for long phrases versus their individual tokens, preserving confidence range; use toy repeated and overlapping tokens.
+2. viking_girlfriend_skill/scripts/huginn.py _detect_domain: match multiword terms against token boundaries rather than arbitrary substrings so innocuous longer words do not count as matches; test synthetic near-match and exact phrase.
+3. viking_girlfriend_skill/scripts/huginn.py _detect_domain: explicitly define deterministic tie behavior and represent ambiguous domains as ambiguous or global fallback rather than insertion order; compare equal-score fabricated vocabularies.
+4. viking_girlfriend_skill/scripts/huginn.py RetrievalRequest: validate positive initial/final bounds and final <= initial; test invalid limits and normal bounded fixture before dependency invocation.
+5. viking_girlfriend_skill/scripts/huginn.py RetrievalResult.to_dict: replace default query preview with non-content correlation ID and length, with opt-in diagnostic view; test fabricated query containing a sentinel confidential string and confirm no content in default telemetry.
+6. viking_girlfriend_skill/scripts/huginn.py HuginnRetriever.__init__: bound retrieval timing history or use online aggregate with explicit sample coverage for long-running operation; exercise synthetic sequence beyond retention cap.
+
+Limitations: No companion dialogue or personal content reviewed; no model calls.
