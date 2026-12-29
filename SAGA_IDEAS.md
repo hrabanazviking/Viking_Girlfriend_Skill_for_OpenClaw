@@ -146,3 +146,22 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: viking_girlfr
 6. viking_girlfriend_skill/scripts/huginn.py HuginnRetriever.__init__: bound retrieval timing history or use online aggregate with explicit sample coverage for long-running operation; exercise synthetic sequence beyond retention cap.
 
 Limitations: No companion dialogue or personal content reviewed; no model calls.
+
+## 2026-12-29
+
+Default branch `development` at [`fe36cbef0281`](https://github.com/hrabanazviking/Viking_Girlfriend_Skill_for_OpenClaw/tree/fe36cbef0281c09dae0562d42dd9fa8263acaac1); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: config_loader.py, crash_reporting.py, state_bus.py; cumulative proposal ledger; state_bus.py lifecycle and stop-signals.
+
+1. viking_girlfriend_skill/scripts/config_loader.py ConfigLoader.load: return detached or immutable cached data to prevent a consumer mutating later reads. Edit a nested synthetic JSON result and verify second read.
+2. viking_girlfriend_skill/scripts/config_loader.py ConfigLoader._load_csv: detect missing/extra columns before claiming complete success; return structured row number diagnostics for ragged synthetic CSVs.
+3. viking_girlfriend_skill/scripts/crash_reporting.py CrashReporter.report_exception: use collision-resistant event identity across reporter instances/restarts rather than only timestamp plus in-memory counter; simulate two reporters with same frozen clock.
+4. viking_girlfriend_skill/scripts/crash_reporting.py CrashReporter._safe_write_json: distinguish backup-only persistence from primary success and clean orphan staging files after failed replace; use mock write fault and verify receipt/location correctness.
+5. viking_girlfriend_skill/scripts/crash_reporting.py _safe_serialize: use bounded iteration for long sequences instead of eagerly copying entire list/tuple/set before slicing; compare retained entries, dropped count and peak memory on fabricated large container.
+6. viking_girlfriend_skill/scripts/state_bus.py StateBus.__init__: require positive integer queue capacity so asyncio maxsize=0 cannot accidentally make a queue unbounded; test invalid and tiny valid limits.
+7. viking_girlfriend_skill/scripts/crash_reporting.py CrashReporter._append_index: coordinate read-modify-write under shared ownership so two concurrent reports cannot lose an index entry. Barrier-inject two fabricated crashes and verify both event IDs remain indexed.
+8. viking_girlfriend_skill/scripts/crash_reporting.py CrashReporter._write_summary_report: label total recorded crashes as retained index count and separately report lifetime coverage, because the index truncates to 500. Compare a 501-event synthetic retained set.
+9. viking_girlfriend_skill/scripts/crash_reporting.py CrashReporter._load_json_recovering: distinguish valid JSON of wrong schema from valid expected container and use collision-free quarantine names rather than fixed .corrupt path, preserving prior evidence. Test two malformed toy reports in sequence.
+10. viking_girlfriend_skill/scripts/crash_reporting.py CrashReporter.capture_runtime_snapshot: default to redacted argv schema (argument names and count, not content) with explicit opt-in diagnostics to avoid accidental disclosure in crash artifacts. Test fabricated confidential CLI argument and confirm default snapshot omits value.
+
+Limitations: Static code only; no private dialogue, personal contents or runtime state inspected.
