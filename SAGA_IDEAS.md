@@ -165,3 +165,44 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: config_
 10. viking_girlfriend_skill/scripts/crash_reporting.py CrashReporter.capture_runtime_snapshot: default to redacted argv schema (argument names and count, not content) with explicit opt-in diagnostics to avoid accidental disclosure in crash artifacts. Test fabricated confidential CLI argument and confirm default snapshot omits value.
 
 Limitations: Static code only; no private dialogue, personal contents or runtime state inspected.
+
+
+## 2026-12-30
+
+Default branch `development` at [`fd6493174f85`](https://github.com/hrabanazviking/Viking_Girlfriend_Skill_for_OpenClaw/tree/fd6493174f850bc720bec1fb68405b6257f1f1a5); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static source review: viking_girlfriend_skill/scripts/metabolism.py, viking_girlfriend_skill/scripts/environment_mapper.py; cumulative SAGA_IDEAS.md including Dec 29.
+
+1. **viking_girlfriend_skill/scripts/metabolism.py MetabolismAdapter._read_cpu** — Separate unavailable measurement from measured zero instead of fallback 0.0.
+   - Payoff: Avoid falsely calm somatic state.
+   - Check: Mock psutil failure versus true idle.
+2. **viking_girlfriend_skill/scripts/metabolism.py MetabolismAdapter._read_ram** — Propagate measurement status into state/prompt; avoid treating failed sample as zero RAM use.
+   - Payoff: Honest memory pressure reporting.
+   - Check: Mock missing RAM metric with other metrics available.
+3. **viking_girlfriend_skill/scripts/metabolism.py MetabolismAdapter._poll** — Take disk/net baseline from same sample used for computed rate, avoiding second counter read.
+   - Payoff: Accurate throughput for short intervals.
+   - Check: Fake successive counter values with distinct timestamps.
+4. **viking_girlfriend_skill/scripts/metabolism.py MetabolismAdapter._read_disk_rate** — Label reset/wrapped counters as new baseline rather than genuine zero traffic.
+   - Payoff: Distinguish quiet from unavailable intervals.
+   - Check: Fake counter decreases and subsequent increase.
+5. **viking_girlfriend_skill/scripts/metabolism.py MetabolismAdapter._read_cpu** — Use a dedicated periodic nonblocking sampler with explicit first-sample status instead of one-second blocking poll on request.
+   - Payoff: Lower request latency without inventing measurements.
+   - Check: Mock periodic samples and verify first sample unavailable, subsequent state correct.
+6. **viking_girlfriend_skill/scripts/metabolism.py MetabolismAdapter._energy_reserve_label** — Distinguish unavailable battery probe from known desktop without battery.
+   - Payoff: Avoid claiming full energy for unknown state.
+   - Check: Fake desktop, battery read error and charging battery.
+7. **viking_girlfriend_skill/scripts/environment_mapper.py ObjectState.is_expired** — Flag malformed expiry as invalid instead of unlimited lifetime.
+   - Payoff: Prevents stale state persisting unknowingly.
+   - Check: Fixture with malformed date and no expiry.
+8. **viking_girlfriend_skill/scripts/environment_mapper.py EnvironmentMapper._save_object_states** — Use atomic temporary-file publication and report persistence failure separately from in-memory update.
+   - Payoff: Avoid truncated state on interruption.
+   - Check: Inject failed write/replace in disposable state file.
+9. **viking_girlfriend_skill/scripts/environment_mapper.py EnvironmentMapper._resolve** — Reject nonmapping area/room data and malformed path components with explicit unavailable status.
+   - Payoff: Avoid mapping-method errors and ambiguous locations.
+   - Check: Fabricated JSON with list area, extra segment, valid room.
+10. **viking_girlfriend_skill/scripts/environment_mapper.py EnvironmentMapper.set_object_state** — Use tuple key or unambiguous encoded composite ID rather than colon concatenation.
+   - Payoff: Separate object and room identity.
+   - Check: Two synthetic pairs whose colon joins collide.
+
+Coverage note: Sampled source only; proposals untested, no code executed.
+
