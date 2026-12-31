@@ -206,3 +206,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static source
 
 Coverage note: Sampled source only; proposals untested, no code executed.
 
+
+
+## 2026-12-31
+
+Default branch `development` at [`d18166833a2f`](https://github.com/hrabanazviking/Viking_Girlfriend_Skill_for_OpenClaw/tree/d18166833a2f90c393f66521e691f011b3112969); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **viking_girlfriend_skill/scripts/state_bus.py publish_outbound** — Return explicit enqueued versus full outcome while preserving drop metrics.
+   - Payoff: Caller knows whether response entered delivery queue.
+   - Check: Fill capacity one and verify result for second event.
+2. **viking_girlfriend_skill/scripts/state_bus.py publish_dead_letter** — Bound historical dead-letter snapshots independently of pending queue and retain count of expired records.
+   - Payoff: Prevent indefinite history growth.
+   - Check: Append drained synthetic failures beyond retention.
+3. **viking_girlfriend_skill/scripts/state_bus.py dead_letter_snapshot** — Detach returned event metadata from stored history.
+   - Payoff: Caller cannot silently mutate recorded failure metadata.
+   - Check: Modify nested metadata in snapshot then reread.
+4. **viking_girlfriend_skill/scripts/state_bus.py subscribe_inbound** — Remove empty topic keys when the last subscriber exits.
+   - Payoff: Avoid accumulating empty dynamic topic names.
+   - Check: Subscribe and cancel many unique synthetic channels.
+5. **viking_girlfriend_skill/scripts/state_bus.py subscribe_state** — Mirror empty topic-key cleanup for state subscribers.
+   - Payoff: Consistent telemetry and lifecycle cleanup.
+   - Check: Close last wildcard and named subscriptions.
+6. **viking_girlfriend_skill/scripts/state_bus.py publish_state** — Define wildcard as subscription selector only and enforce ordinary event-type vocabulary at publication.
+   - Payoff: Prevent ambiguous fanout classification.
+   - Check: Named event delivered once to wildcard subscriber.
+7. **viking_girlfriend_skill/scripts/state_bus.py publish_inbound** — Track rejected immediate inbound publication count separately from slow-subscriber drops.
+   - Payoff: Distinguish admission backpressure from fanout loss.
+   - Check: Fill main queue while subscriber stays idle.
+8. **viking_girlfriend_skill/scripts/state_bus.py close** — Wake blocked subscriptions with explicit terminal notification instead of only clearing registrations.
+   - Payoff: Awaiting iterators can terminate predictably.
+   - Check: Start waiting synthetic subscription, close, verify task exits.
+9. **viking_girlfriend_skill/scripts/state_bus.py stats** — Expose oldest pending outbound age using monotonic enqueue time, not just supplied event timestamp.
+   - Payoff: Measure actual queue latency accurately.
+   - Check: Fake clock and out-of-order created_at strings.
+10. **viking_girlfriend_skill/scripts/state_bus.py publish_state** — Offer immutable event payload snapshot at publish boundary, with documented ownership.
+   - Payoff: Subscriber changes cannot mutate another subscriber's view.
+   - Check: Two synthetic subscribers mutate one nested payload.
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
