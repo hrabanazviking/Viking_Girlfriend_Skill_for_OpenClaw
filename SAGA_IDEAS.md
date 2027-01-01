@@ -246,3 +246,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Two synthetic subscribers mutate one nested payload.
 
 Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `development` at [`e9cc1d3aa9c1`](https://github.com/hrabanazviking/Viking_Girlfriend_Skill_for_OpenClaw/tree/e9cc1d3aa9c103796e7d29e00de63474422910d1); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **viking_girlfriend_skill/scripts/environment_mapper.py EnvironmentMapper.get_state** — Distinguish imagined context: Add explicit declared-map provenance and distinguish generated ambiance from sensor observation.
+   - Payoff: Prevents fictional room descriptions being treated as measured reality.
+   - Check: Synthetic map and missing location produce provenance status..
+2. **viking_girlfriend_skill/scripts/environment_mapper.py EnvironmentMapper.get_state** — Validate activity collection: Require string-list activity data rather than splitting malformed strings into characters.
+   - Payoff: Produces coherent activity prompts.
+   - Check: Fixtures string, mapping, list with numbers and valid list..
+3. **viking_girlfriend_skill/scripts/environment_mapper.py EnvironmentMapper.get_state** — Time-of-day override status: Report scheduler unavailable separately from missing configured override.
+   - Payoff: Makes base vibe fallback interpretable.
+   - Check: Mock absent scheduler versus valid time with no override..
+4. **viking_girlfriend_skill/scripts/environment_mapper.py EnvironmentMapper.get_state** — Location-scoped object view: Use full resolved area/place identity for active object presentation, migrating existing room IDs only when unambiguous.
+   - Payoff: Avoids mixing similar rooms across areas.
+   - Check: Fixture two areas with same room basename..
+5. **viking_girlfriend_skill/scripts/environment_mapper.py EnvironmentMapper.list_locations** — Resolve-list parity: Require every enumerated location to resolve to a mapping with accepted room schema.
+   - Payoff: Prevents chooser entries that cannot form useful context.
+   - Check: Mixed valid and invalid area fixture..
+6. **viking_girlfriend_skill/scripts/environment_mapper.py EnvironmentMapper.get_sensory_hints** — Inject session random source: Allow seed or RNG injection for reproducible sensory tests, leaving random default.
+   - Payoff: Makes stochastic UI tests stable.
+   - Check: Two same-seed instances produce same sequence..
+7. **viking_girlfriend_skill/scripts/environment_mapper.py EnvironmentMapper.get_sensory_hints** — Sensory channel validation: Filter channels by declared channel vocabulary and nonempty string values before selection.
+   - Payoff: Avoids incoherent sensory strings.
+   - Check: Fixtures unknown key, empty string and valid sound..
+8. **viking_girlfriend_skill/scripts/environment_mapper.py EnvironmentMapper._load_object_states** — Two-phase object import: Validate persisted records into a temporary dictionary before publishing state; explicitly report invalid rows.
+   - Payoff: Avoids partially loaded state appearing complete after one malformed entry.
+   - Check: Mixed good and malformed records, verify no silent partial publication..
+9. **viking_girlfriend_skill/scripts/environment_mapper.py EnvironmentMapper._load_object_states** — Versioned object state envelope: Version serialized state format and define migration receipt for older unversioned format.
+   - Payoff: Allows data evolution without silently reinterpreting IDs.
+   - Check: Round-trip old and new synthetic envelopes..
+10. **viking_girlfriend_skill/scripts/environment_mapper.py EnvironmentState.to_dict** — Independent snapshot lists: Copy activities and object_states into returned mapping so consumer edits cannot alter captured state.
+   - Payoff: Preserves snapshot ownership.
+   - Check: Mutate returned lists and compare original state..
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
